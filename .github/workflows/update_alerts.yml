@@ -5,17 +5,20 @@ on:
     - cron: '0 8,14 * * *' # Esegue ogni giorno alle 08:00 e alle 14:00 UTC
   workflow_dispatch: # Permette di avviarlo manualmente per test
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v5
 
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v6
         with:
-          python-version: '3.9'
+          python-version: '3.12'
 
       - name: Installa dipendenze
         run: pip install requests
@@ -28,5 +31,6 @@ jobs:
           git config --global user.name 'AlerteGL-Bot'
           git config --global user.email 'bot@pcgl.it'
           git add calabria.json
-          git commit -m "Aggiornamento automatico bollettino Calabria" || echo "Nessuna modifica da caricare"
+          git commit -m "Aggiornamento automatico bollettino Calabria" || { echo "Nessuna modifica da caricare"; exit 0; }
+          git pull --rebase
           git push
