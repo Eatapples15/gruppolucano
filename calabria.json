@@ -1,11 +1,11 @@
 {
   "zone_calabria": {
     "1": {
-      "oggi": "gialla",
+      "oggi": "verde",
       "domani": "verde"
     },
     "2": {
-      "oggi": "gialla",
+      "oggi": "verde",
       "domani": "verde"
     },
     "5": {
@@ -17,6 +17,6 @@
       "domani": "verde"
     }
   },
-  "ultimo_aggiornamento": "12/12/2026 01:05",
+  "ultimo_aggiornamento": "12/12/2026 23:38",
   "status": "Dati validati con successo dalla struttura hydrogeologicalCriticality"
 }
